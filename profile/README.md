@@ -1,41 +1,52 @@
-# ZenCompute
-
-**Hardware × Model Co-Design** — *models shaped by the silicon, kernels shaped by the model.*
-
-ZenCompute is an open research collective focused on low-bit tensor-core algorithms, native GPU kernels, and end-to-end inference systems for modern LLMs and interactive world models (with primary silicon focus on NVIDIA Blackwell — SM120 / SM121 / SM100).
-
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ZenCompute/ZenQwen-4/main/assets/benchmark_rtx5090.png" alt="ZenQwen-4 RTX 5090 Benchmark Summary" width="100%" />
+  <img src="https://raw.githubusercontent.com/ZenCompute/.github/main/profile/assets/banner.png" alt="ZenCompute — models shaped by the silicon, kernels shaped by the model." width="100%" />
 </p>
 
----
+<p align="center">
+  Open research on <b>4-bit attention, MoE and serving kernels</b> for NVIDIA Blackwell.<br />
+  Every idea ships as a paper, a CUDA kernel, and a pull request into <a href="https://github.com/sgl-project/sglang">SGLang</a>.
+</p>
 
-## Research & Systems Stack
+<p align="center">
+  <a href="https://x.com/noahatwhere">𝕏 @noahatwhere</a> &nbsp;·&nbsp; <a href="https://x.com/staylucid9">𝕏 @staylucid9</a>
+</p>
 
-### End-to-End Inference Accelerators
+<br />
 
-| Repository | Focus | Headline Result (Single RTX 5090, 32 GB) |
-| --- | --- | --- |
-| [**ZenQwen-4**](https://github.com/ZenCompute/ZenQwen-4) | One-command SGLang accelerator uniting ZenQSA + ZenMoE (zero edits to SGLang, zero extra VRAM) | **`1.34×–1.44×` TTFT** (`1,196.8 ms` at 32K, `-1.76 s` at 128K), **`194.6 tok/s` `bs=1` decode**, **13/13 NIAH**, **94.31% full GSM8K** |
+### Systems
 
-### Production SM120 CUDA Kernels & Upstream Contributions
+One command, a real model, measured end to end.
 
-| Repository | Target | Headline Result | Upstream PR |
-| --- | --- | --- | --- |
-| [**ZenMoE**](https://github.com/ZenCompute/ZenMoE) | Unified SM120 NVFP4 SwiGLU MoE (exact-W4A16 decode + fused `m16n8k64` 1L/2L prefill, zero weight duplication) | **`4.60×` vs Marlin** & **`1.52×` vs CUTLASS** 32K MoE (`769 TFLOPS` end-to-end); **`+10–11%` decode vs CUTLASS** (`16.1 µs` DRAM-cold at `T=1`) | [sgl-project/sglang#56196](https://github.com/sgl-project/sglang/pull/56196) |
-| [**ZenQSA**](https://github.com/ZenCompute/ZenQSA) | In-place NVFP4-pool QSA sparse prefill (`m16n8k64` 2-limb QK + Exact-V / FP8-f16acc PV + CUDA tile-union) | **`3.44×–3.90×` QSA prefill speedup** in SGLang, **−11% to −12.4% TTFT**, **100% NIAH (32K–128K)** | [sgl-project/sglang#55960](https://github.com/sgl-project/sglang/pull/55960) |
+<a href="https://github.com/ZenCompute/ZenQwen-4"><img src="https://raw.githubusercontent.com/ZenCompute/.github/main/profile/assets/zenqwen-4.png" alt="ZenQwen-4 — one-command acceleration for Qwen4-35B-A3B-NVFP4 on SGLang, RTX 5090: 1.34–1.44× faster TTFT, 194.6 tok/s bs=1 decode, 100% needle-in-a-haystack 32K–128K. Built from ZenQSA and ZenMoE." width="100%" /></a>
 
-### Core Low-Bit Algorithms & Papers
+### Kernels in SGLang
 
-| Repository | Method | Key Idea |
-| --- | --- | --- |
-| [**ZenMargin**](https://github.com/ZenCompute/ZenMargin) | Two-limb residual NVFP4 attention & quantization (`947 TFLOPS` on RTX 5090, 44% smaller KV cache) | Decomposes activations/queries into two block-scaled NVFP4 limbs for **10× lower quantization error** under heavy-tail outliers without FP16 fallback |
-| [**ZenAttention**](https://github.com/ZenCompute/ZenAttention) | 4-bit (NVFP4) attention directly on quantized KV caches for streaming video diffusion (`1.45×` SageAttention2++, `3.4×` FA2) | Rounded-P softmax denominator normalization + full-rate SM120 FP8-f16acc PV co-design |
+Production SM120 kernels, each with an upstream pull request.
 
----
+<p>
+  <a href="https://github.com/ZenCompute/ZenQSA"><img src="https://raw.githubusercontent.com/ZenCompute/.github/main/profile/assets/zenqsa.png" alt="ZenQSA — sparse prefill that reads SGLang's FP4 KV pool in place: 3.44–3.90× QSA prefill, 100% NIAH 32K–128K. sglang#55960." width="49%" /></a>
+  <a href="https://github.com/ZenCompute/ZenMoE"><img src="https://raw.githubusercontent.com/ZenCompute/.github/main/profile/assets/zenmoe.png" alt="ZenMoE — NVFP4 SwiGLU MoE kernels: 4.60× 32K MoE prefill vs Marlin, +10–11% bs=1 decode vs CUTLASS. sglang#56196." width="49%" /></a>
+</p>
 
-## Philosophy
+### Research
 
-1. **Zero redundant memory copies**: Compute directly on compressed canonical formats (`fp4_e4m3_block16` KV pools, canonical ModelOpt/CUTLASS NVFP4 expert weights) so 35B+ models and 140K context fit comfortably on single-GPU workstations.
-2. **Real silicon, end-to-end verification**: Every kernel is measured both at the isolated hardware roofline and inside production serving engines (TTFT, `bs=1` decode, CUDA graphs, GPU profiler traces, long-context NIAH, and full GSM8K / RULER / LongBench parity).
-3. **Open and upstream-first**: Standalone, self-contained CUDA repositories paired with clean upstream pull requests.
+Low-bit algorithms where the ideas start.
+
+<p>
+  <a href="https://github.com/ZenCompute/ZenMargin"><img src="https://raw.githubusercontent.com/ZenCompute/.github/main/profile/assets/zenmargin.png" alt="ZenMargin — two-limb NVFP4 attention and KV cache: 947 TFLOPS on RTX 5090, 44% smaller KV cache, BF16 accuracy on RULER and LongBench. arXiv 2611.39144." width="49%" /></a>
+  <a href="https://github.com/ZenCompute/ZenAttention"><img src="https://raw.githubusercontent.com/ZenCompute/.github/main/profile/assets/zenattention.png" alt="ZenAttention — 4-bit attention on a quantized KV cache for streaming video diffusion: 1.45× SageAttention2++, one-third the KV-cache memory." width="49%" /></a>
+</p>
+
+<br />
+
+### How we work
+
+**簡 &nbsp;Compute on what's stored.** Kernels read compressed formats in place — FP4 KV pools and canonical NVFP4 weights — with no BF16 copies and no duplicated weights.
+
+**静 &nbsp;Measured on real silicon.** Every kernel is checked at the roofline and inside a serving engine: TTFT, `bs=1` decode, CUDA graphs, NIAH, GSM8K, RULER and LongBench.
+
+**流 &nbsp;Upstream first.** Self-contained repositories, paired with clean pull requests so the speedups reach everyone running SGLang.
+
+<br />
+
+<p align="center"><sub>Do less. Compute more.</sub></p>

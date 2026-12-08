@@ -30,11 +30,11 @@
 
 ### How we work
 
-**簡 &nbsp;Compute on what's stored.** Kernels read compressed formats in place — FP4 KV pools and canonical NVFP4 weights — with no BF16 copies and no duplicated weights.
+**簡 &nbsp;Compute on what's stored.** Kernels read compressed formats in place.
 
-**静 &nbsp;Measured on real silicon.** Every kernel is checked at the roofline and inside a serving engine: TTFT, `bs=1` decode, CUDA graphs, NIAH, GSM8K, RULER and LongBench.
+**静 &nbsp;Measured on real silicon.** At the roofline, and inside a real serving engine.
 
-**流 &nbsp;Upstream first.** Self-contained repositories, paired with clean pull requests so the speedups reach everyone running SGLang.
+**流 &nbsp;Upstream first.** Clean pull requests, so the speedups reach everyone.
 
 <br />
 

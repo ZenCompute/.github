@@ -10,13 +10,9 @@
 
 ### Systems
 
-One command, a real model, measured end to end.
-
 <a href="https://github.com/ZenCompute/ZenQwen-4"><img src="https://raw.githubusercontent.com/ZenCompute/.github/main/profile/assets/zenqwen-4.png" alt="ZenQwen-4 — one-command acceleration for Qwen4-35B-A3B-NVFP4 on SGLang, RTX 5090: 1.34–1.44× faster TTFT, 194.6 tok/s bs=1 decode, 100% needle-in-a-haystack 32K–128K. Built from ZenQSA and ZenMoE." width="100%" /></a>
 
 ### Kernels in SGLang
-
-Production SM120 kernels, each with an upstream pull request.
 
 <p>
   <a href="https://github.com/ZenCompute/ZenQSA"><img src="https://raw.githubusercontent.com/ZenCompute/.github/main/profile/assets/zenqsa.png" alt="ZenQSA — sparse prefill that reads SGLang's FP4 KV pool in place: 3.44–3.90× QSA prefill, 100% NIAH 32K–128K. sglang#55960." width="49%" /></a>
@@ -24,8 +20,6 @@ Production SM120 kernels, each with an upstream pull request.
 </p>
 
 ### Research
-
-Low-bit algorithms where the ideas start.
 
 <p>
   <a href="https://github.com/ZenCompute/ZenMargin"><img src="https://raw.githubusercontent.com/ZenCompute/.github/main/profile/assets/zenmargin.png" alt="ZenMargin — two-limb NVFP4 attention and KV cache: 947 TFLOPS on RTX 5090, 44% smaller KV cache, BF16 accuracy on RULER and LongBench. arXiv 2611.39144." width="49%" /></a>

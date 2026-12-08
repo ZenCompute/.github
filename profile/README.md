@@ -3,11 +3,6 @@
 </p>
 
 <p align="center">
-  Open research on <b>4-bit attention, MoE and serving kernels</b> for NVIDIA Blackwell.<br />
-  Every idea ships as a paper, a CUDA kernel, and a pull request into <a href="https://github.com/sgl-project/sglang">SGLang</a>.
-</p>
-
-<p align="center">
   <a href="https://x.com/noahatwhere">𝕏 @noahatwhere</a> &nbsp;·&nbsp; <a href="https://x.com/staylucid9">𝕏 @staylucid9</a>
 </p>
 
